@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOTI.exe 💗 | Her Own Universe</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+ --bg:#0c0615;
+ --purple:#21102f;
+ --pink:#ff78bd;
+ --light:#ffd7ec;
+ --muted:#b99bbd;
+ --border:#713b78;
+}
+
+* {
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+html {scroll-behavior:smooth;}
+
+body {
+ background:var(--bg);
+ color:var(--light);
+ font-family:'DM Sans',sans-serif;
+ overflow-x:hidden;
+}
+
+button {font-family:inherit;}
+
+#stars {
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:-1;
+ background:
+ radial-gradient(1px 1px at 20% 30%,white,transparent),
+ radial-gradient(2px 2px at 70% 20%,#ff9bda,transparent),
+ radial-gradient(1px 1px at 80% 70%,white,transparent),
+ radial-gradient(2px 2px at 40% 80%,#d9a1ff,transparent);
+ background-size:180px 180px;
+ opacity:.6;
+}
+
+.nav {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:20px 7%;
+ border-bottom:1px solid #ffffff12;
+}
+
+.logo {
+ color:var(--pink);
+ font-weight:bold;
+ letter-spacing:3px;
+}
+
+.nav span {
+ font-size:12px;
+ color:var(--muted);
+}
+
+.hero {
+ min-height:90vh;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:30px 20px;
+ position:relative;
+}
+
+.eyebrow {
+ color:var(--pink);
+ letter-spacing:4px;
+ font-size:10px;
+ margin-bottom:25px;
+}
+
+.portal {
+ width:145px;
+ height:145px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ font-size:65px;
+ background:radial-gradient(circle,#ffb3dd,#9e45c0 45%,#291039 70%);
+ box-shadow:0 0 35px #ec69c6,0 0 100px #b63fbd66;
+ animation:portal 4s infinite ease-in-out;
+}
+
+@keyframes portal {
+ 50% {transform:scale(1.08);box-shadow:0 0 60px #ff79c8,0 0 130px #b63fbd88;}
+}
+
+h1 {
+ font-family:'Playfair Display',serif;
+ font-size:clamp(45px,10vw,85px);
+ color:#ff9bd3;
+ margin:28px 0 12px;
+ text-shadow:0 0 30px #e95bb577;
+}
+
+.subtitle {
+ color:#cbb2d1;
+ line-height:1.8;
+ font-size:14px;
+ max-width:450px;
+}
+
+.btn {
+ background:linear-gradient(135deg,#ff78bd,#a84cda);
+ color:white;
+ padding:14px 25px;
+ border:none;
+ border-radius:30px;
+ margin:20px 5px 0;
+ cursor:pointer;
+ font-weight:bold;
+ box-shadow:0 0 25px #ff78bd44;
+ transition:.3s;
+}
+
+.btn:hover {transform:translateY(-3px);box-shadow:0 0 30px #ff78bd88;}
+
+section {
+ padding:85px 20px;
+ text-align:center;
+}
+
+.section-tag {
+ color:var(--pink);
+ letter-spacing:3px;
+ font-size:10px;
+ margin-bottom:12px;
+}
+
+h2 {
+ font-family:'Playfair Display',serif;
+ font-size:clamp(28px,6vw,42px);
+ color:#ff9bd3;
+ margin-bottom:20px;
+}
+
+.desc {
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.8;
+ max-width:550px;
+ margin:0 auto 30px;
+}
+
+.panel {
+ background:linear-gradient(145deg,#251033,#160b22);
+ border:1px solid #713b78;
+ border-radius:24px;
+ padding:30px 22px;
+ max-width:550px;
+ margin:25px auto;
+ box-shadow:0 15px 50px #0004;
+}
+
+.profile-icon {
+ font-size:60px;
+ margin-bottom:15px;
+}
+
+.profile-name {
+ font-family:'Playfair Display',serif;
+ color:#ff9bd3;
+ font-size:35px;
+}
+
+.info {
+ color:#cdb6d0;
+ line-height:2.2;
+ font-size:14px;
+ margin-top:15px;
+}
+
+.grid {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:16px;
+ max-width:900px;
+ margin:auto;
+}
+
+.card {
+ text-align:left;
+ padding:25px;
+ border-radius:20px;
+ background:#1c1029;
+ border:1px solid #713b784d;
+ transition:.3s;
+}
+
+.card:hover {
+ transform:translateY(-6px);
+ border-color:var(--pink);
+}
+
+.card .emoji {font-size:32px;}
+
+.card h3 {
+ color:#ff9bd3;
+ margin:15px 0 8px;
+}
+
+.card p {
+ color:#c3a9c9;
+ line-height:1.7;
+ font-size:13px;
+}
+
+.game-question {
+ font-size:18px;
+ margin:15px 0;
+ color:white;
+}
+
+.choice {
+ display:block;
+ width:100%;
+ padding:13px;
+ border:1px solid #814b89;
+ background:#291538;
+ color:#f9d8ed;
+ border-radius:12px;
+ margin:10px 0;
+ cursor:pointer;
+}
+
+.choice:hover {background:#522451;}
+
+.result {
+ color:var(--pink);
+ font-weight:bold;
+ margin-top:20px;
+ line-height:1.7;
+}
+
+.meter {
+ height:13px;
+ background:#351a40;
+ border-radius:20px;
+ overflow:hidden;
+ margin:25px 0 12px;
+}
+
+.meter-fill {
+ width:0;
+ height:100%;
+ background:linear-gradient(90deg,#b34be2,#ff80c1);
+ border-radius:20px;
+ transition:2s;
+}
+
+.letter {
+ display:none;
+ text-align:left;
+ line-height:2;
+ color:#f5d9ec;
+ animation:appear .8s;
+}
+
+@keyframes appear {
+ from {opacity:0;transform:translateY(15px);}
+ to {opacity:1;transform:translateY(0);}
+}
+
+.vault {
+ background:radial-gradient(circle at top,#482052,#190b28);
+}
+
+footer {
+ text-align:center;
+ padding:40px 15px;
+ border-top:1px solid #ffffff12;
+ color:#a98bab;
+ font-size:12px;
+ line-height:2;
+}
+
+.heart {
+ position:fixed;
+ bottom:-30px;
+ pointer-events:none;
+ z-index:20;
+ animation:float 6s linear forwards;
+}
+
+@keyframes float {
+ to {transform:translateY(-110vh) rotate(360deg);opacity:0;}
+}
+
+#toast {
+ position:fixed;
+ bottom:25px;
+ left:50%;
+ transform:translateX(-50%);
+ background:#47204f;
+ border:1px solid #ff78bd;
+ color:white;
+ padding:13px 22px;
+ border-radius:25px;
+ z-index:99;
+ display:none;
+ text-align:center;
+ width:max-content;
+ max-width:90%;
+ font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+<div id="toast"></div>
+
+<nav class="nav">
+ <div class="logo">MOTI.exe 💗</div>
+ <span>HER OWN UNIVERSE ✦</span>
+</nav>
+
+<!-- INTRO -->
+
+<div class="hero">
+
+ <div class="eyebrow">✦ A UNIVERSE CREATED FOR ONE PERSON ✦</div>
+
+ <div class="portal">🎀</div>
+
+ <h1>Hey, Moti.</h1>
+
+ <p class="subtitle">
+ An ordinary world was not enough for someone like you.
+ So someone decided to build you an entire universe.
+ </p>
+
+ <button class="btn" onclick="enterUniverse()">
+ ENTER MY UNIVERSE ✨
+ </button>
+
+ <p style="margin-top:30px;color:#997eaa;font-size:11px">
+ WARNING: Excessive cuteness detected.
+ </p>
+
+</div>
+
+<!-- PROFILE -->
+
+<section id="profile">
+
+ <div class="section-tag">01 / THE MAIN CHARACTER</div>
+ <h2>Who runs this universe?</h2>
+
+ <div class="panel">
+
+  <div class="profile-icon">👑</div>
+
+  <div class="profile-name">Kajal</div>
+
+  <p style="color:#ff9bd3;margin-top:8px">
+   Also known as: MOTI 💗
+  </p>
+
+  <div class="info">
+   🎂 Birthday: 17 August<br>
+   🌙 Zodiac: Leo<br>
+   👑 Official position: Moti Maharani<br>
+   💌 Special status: One of a kind
+  </div>
+
+  <p style="margin-top:20px;color:#ff9bd3;font-size:12px">
+   ID: KAJAL-001 | STATUS: IRREPLACEABLE
+  </p>
+
+ </div>
+
+</section>
+
+<!-- FUNNY CARDS -->
+
+<section>
+
+ <div class="section-tag">02 / CLASSIFIED INFORMATION</div>
+ <h2>The Moti files 😂</h2>
+
+ <p class="desc">
+ After years of highly questionable research,
+ scientists have discovered the following.
+ </p>
+
+ <div class="grid">
+
+  <div class="card">
+   <div class="emoji">🚨</div>
+   <h3>Drama department</h3>
+   <p>Professional at turning one tiny situation into a 10-season Netflix series.</p>
+  </div>
+
+  <div class="card">
+   <div class="emoji">🎀</div>
+   <h3>Cuteness overload</h3>
+   <p>Warning: Looking at Kajal for too long may cause uncontrollable smiling.</p>
+  </div>
+
+  <div class="card">
+   <div class="emoji">🧠</div>
+   <h3>Special intelligence</h3>
+   <p>Can remember a random argument from 47 business days ago.</p>
+  </div>
+
+  <div class="card">
+   <div class="emoji">👸</div>
+   <h3>Maharani mode</h3>
+   <p>Royal treatment required. Compliments accepted 24 hours a day.</p>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- INTERACTIVE QUIZ -->
+
+<section id="quiz">
+
+ <div class="section-tag">03 / THE MOTI TEST</div>
+ <h2>How well do you know yourself? 👀</h2>
+
+ <p class="desc">
+ A highly scientific test. Probably.
+ </p>
+
+ <div class="panel">
+
+  <div id="question" class="game-question">
+   What is your official nickname?
+  </div>
+
+  <div id="choices">
+   <button class="choice" onclick="answer('wrong')">Princess</button>
+   <button class="choice" onclick="answer('correct')">Moti Maharani 💗</button>
+   <button class="choice" onclick="answer('wrong')">CEO of Drama</button>
+  </div>
+
+  <div id="quizResult" class="result"></div>
+
+ </div>
+
+</section>
+
+<!-- LOVE EXPERIMENT -->
+
+<section>
+
+ <div class="section-tag">04 / TOP SECRET LAB</div>
+ <h2>The Moti appreciation meter</h2>
+
+ <p class="desc">
+ Scientists attempted to measure how special Kajal is.
+ Their equipment did not survive.
+ </p>
+
+ <div class="panel">
+
+  <div style="font-size:45px">🧪💗</div>
+
+  <div class="meter">
+   <div class="meter-fill" id="fill"></div>
+  </div>
+
+  <h2 id="percentage" style="font-size:30px">0%</h2>
+
+  <p id="labText" class="desc" style="margin:10px auto">
+   Awaiting laboratory approval...
+  </p>
+
+  <button class="btn" onclick="runLab()">
+   RUN EXPERIMENT
+  </button>
+
+ </div>
+
+</section>
+
+<!-- COMPLIMENT MACHINE -->
+
+<section>
+
+ <div class="section-tag">05 / COMPLIMENT GENERATOR</div>
+ <h2>Today's reminder 🌷</h2>
+
+ <div class="panel">
+
+  <div style="font-size:45px">💌</div>
+
+  <p id="compliment" style="font-size:17px;line-height:1.8;margin:20px 0">
+   Press the button. A little reminder is waiting.
+  </p>
+
+  <button class="btn" onclick="newCompliment()">
+   GIVE ME A REMINDER 💗
+  </button>
+
+ </div>
+
+</section>
+
+<!-- SECRET VAULT -->
+
+<section class="vault">
+
+ <div class="section-tag">06 / RESTRICTED ACCESS</div>
+
+ <h2>The secret vault 🔐</h2>
+
+ <p class="desc">
+ Not everyone gets access to this section.
+ Luckily, you're the owner.
+ </p>
+
+ <div class="panel">
+
+  <div style="font-size:50px">🔒</div>
+
+  <p style="margin:15px 0;color:#e7c6e3">
+   Enter the secret code to unlock your message.
+  </p>
+
+  <input
+   id="secretCode"
+   type="password"
+   placeholder="Enter your secret code..."
+   style="width:100%;padding:15px;border-radius:12px;border:1px solid #9a5c9e;background:#120a1e;color:white;text-align:center;outline:none;"
+  >
+
+  <button class="btn" onclick="unlockVault()">
+   UNLOCK MY VAULT
+  </button>
+
+  <p id="vaultResult" class="result"></p>
+
+  <div id="secretLetter" class="letter">
+
+   <h2 style="font-size:27px;margin-top:20px">
+    Dear Moti, 💗
+   </h2>
+
+   <p>
+    If you made it this far, congratulations.
+    You have officially unlocked the most important
+    section of this entire universe.
+
+    <br><br>
+
+    I know I tease you, call you Moti and probably
+    annoy you sometimes.
+
+    <br><br>
+
+    But behind all those jokes is a simple truth:
+    you're someone worth appreciating.
+
+    <br><br>
+
+    I hope you never forget that you deserve kindness,
+    happiness, respect and all the beautiful things
+    life has to offer.
+
+    <br><br>
+
+    Keep being Kajal. Keep being Moti.
+    Keep being wonderfully YOU.
+
+    <br><br>
+
+    <span style="color:#ff91cb">
+     With lots of love and unlimited teasing. 💗
+    </span>
+   </p>
+
+  </div>
+
+ </div>
+
+</section>
+
+<!-- ENDING -->
+
+<section>
+
+ <div class="section-tag">07 / FINAL TRANSMISSION</div>
+
+ <h2>One last thing...</h2>
+
+ <div class="panel">
+
+  <div style="font-size:55px">🌌</div>
+
+  <h2 style="margin-top:15px">You are the plot twist.</h2>
+
+  <p class="desc">
+   Out of all the random people in this huge universe,
+   this little corner was created to celebrate you.
+  </p>
+
+  <button class="btn" onclick="celebrate()">
+   MAKE THE UNIVERSE SPARKLE ✨
+  </button>
+
+  <p id="ending" class="result"></p>
+
+ </div>
+
+</section>
+
+<footer>
+
+ MADE WITH PINK PIXELS AND QUESTIONABLE LEVELS OF AFFECTION 💗
+
+ <br>
+
+ Moti's Universe © 2026
+
+ <br>
+
+ One Kajal. One universe. Infinite memories.
+
+</footer>
+
+<script>
+
+// Enter universe
+
+function enterUniverse() {
+ document.getElementById("profile").scrollIntoView({
+  behavior:"smooth"
+ });
+}
+
+// Quiz
+
+function answer(type) {
+
+ const result = document.getElementById("quizResult");
+
+ if(type === "correct") {
+  result.innerHTML = "CORRECT! 🎀 You know your royal identity.";
+ } else {
+  result.innerHTML = "WRONG! 😂 Try again, Moti Maharani.";
+ }
+
+}
+
+// Laboratory
+
+function runLab() {
+
+ const fill = document.getElementById("fill");
+ const percentage = document.getElementById("percentage");
+ const text = document.getElementById("labText");
+
+ fill.style.width = "100%";
+ percentage.innerHTML = "∞%";
+
+ text.innerHTML =
+ "ERROR 404: Appreciation limit exceeded. Laboratory needs a vacation. 😂💗";
+
+}
+
+// Compliments
+
+const compliments = [
+ "Your smile deserves its own little sunshine. ☀️",
+ "Never forget how wonderful you are. 💗",
+ "You make ordinary moments feel special. 🌷",
+ "The world is better with your unique personality in it. ✨",
+ "You're not replaceable, and don't let anyone make you feel otherwise. 💌",
+ "Moti Maharani, your crown is waiting. 👑",
+ "You deserve happiness without having to earn it. 💕",
+ "Being yourself is already something beautiful. 🎀"
+];
+
+function newCompliment() {
+
+ const item = compliments[
+  Math.floor(Math.random()*compliments.length)
+ ];
+
+ document.getElementById("compliment").innerHTML = item;
+
+}
+
+// Vault
+
+function unlockVault() {
+
+ const code = document.getElementById("secretCode").value;
+
+ const result = document.getElementById("vaultResult");
+
+ if(code === "1708") {
+
+  result.innerHTML = "ACCESS GRANTED 💗";
+
+  document.getElementById("secretLetter").style.display = "block";
+
+  burst();
+
+ } else {
+
+  result.innerHTML = "Wrong code! Hint: Her birthday month and day. 👀";
+
+ }
+
+}
+
+// Floating hearts
+
+function createHeart() {
+
+ const heart = document.createElement("div");
+
+ heart.className = "heart";
+
+ heart.innerHTML = ["💗","💕","✨","🌸","💜"][
+  Math.floor(Math.random()*5)
+ ];
+
+ heart.style.left = Math.random()*100+"vw";
+
+ heart.style.fontSize = (15+Math.random()*20)+"px";
+
+ document.body.appendChild(heart);
+
+ setTimeout(()=>heart.remove(),6000);
+
+}
+
+setInterval(createHeart,1300);
+
+function burst() {
+
+ for(let i=0;i<35;i++) {
+
+  setTimeout(createHeart,i*60);
+
+ }
+
+}
+
+// Final surprise
+
+function celebrate() {
+
+ burst();
+ burst();
+
+ document.getElementById("ending").innerHTML =
+ "UNIVERSE STATUS: FULL OF PINK MAGIC. Moti has officially taken over. 👑💗";
+
+}
+
+</script>
+
+</body>
+</html>
+
